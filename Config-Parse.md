@@ -84,10 +84,23 @@ Required examples: Amplifier input, Amplifier output, PhaseBlender phaseA, Phase
 Optional examples: vdd input, current bias input, digital adjustment bus input, internal bias check output 
 
 ### datatype
-Required input: `bit` or `real`. Simple corresponds to digital and analog inputs. The high/low values for digital inputs/outputs are specified in the test_config file.
+Required input: `bit` or `real`. Simply corresponds to digital and analog inputs. The high/low values for digital inputs/outputs are specified in the test_config file.
 
 Optional input: `analog`, `quantized_analog`, or `true_digital`. TODO link to another wiki page with more info about this. Optional inputs with continuously-ranged values are analog. Optional inputs 
 
+Output: `bit` or `real`. The same options as required inputs.
+
+
+### bus_type
+`binary`: binary-weighted. Assigns a weight to each bit. `param = A*bus[0] + B*bus[1] + C*bus[2] + D.`
+
+`signed_magnitude`: binary but with a sign bit. Effectively assigns a weight to each bit when the sign is low, and then a different weight to each bit when the sign is high. TODO this should allow for another line in the config for `sign_bit` to convey whether the highest or lowest order bit is the sign ... but I think it's not implemented yet and for now always assumes the high-order is the sign.
+
+`thermometer`: thermometer coded. Assigns a weight to each bit, but will only apply inputs that are valid thermometer codes.
+
+`one_hot`: one-hot encoding scheme. Assigns a weight to each bit, but will only assign one high at a time.
+
+`binary_exact`: binary-weighted. Rather than assigning a weight for each bit, it assumes that the binary weighting is perfect and assigns a single weight for the slope. `param = A*(1*bit[0] + 2*bit[1] + 4*bit[2]) + B`. This is not recommended because it can hide bugs that would be exposed with 'binary', but this option might be necessary in cases where there is very little data, e.g. creating a model from the spec.
 
 # proxy_signals
 TODO
