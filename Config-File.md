@@ -1,4 +1,4 @@
-In this file, users give information about their circuit to help the tool create a testbench. 
+In this file, users give information about their circuit to help the tool create a testbench. It's typically named something like `my_amplifier_config.yaml`. The path to this file will be given to the tool when it runs.
 
 
 # name
