@@ -1,0 +1,118 @@
+In this file, users give information about their circuit to help the tool create a testbench. 
+
+
+***
+
+### name
+The name of the user's circuit instance. Must match the spice/verilog module name.
+
+
+***
+
+### filepath
+Location of the netlist/verilog file. Can be absolute or relative to the config file.
+
+***
+
+### template
+Which template to use. The list of available templates can be found [here](https://github.com/standanley/fixture/blob/qualcomm_changes/fixture/templates/__init__.py)
+
+***
+
+### checkpoint_controller
+Information on which tests to run and which portions of each test to run. If this section is left out of the config, the default will be used. 
+The default for the amplifier template runs the DCTest and DynamicTFTest, with all portions of the tests enabled:
+```checkpoint_controller:
+    DCTest:
+        choose_inputs: True
+        run_sim: True
+        run_analysis: True
+        run_post_process: True
+        run_regression: True
+    DynamicTFTest:
+        choose_inputs: True
+        run_sim: True
+        run_analysis: True
+        run_post_process: True
+        run_regression: True
+```
+If you know your amplifier has no significant dynamic effects, you can skip the DynamicTFTest like so:
+```checkpoint_controller:
+    DCTest:
+        choose_inputs: True
+        run_sim: True
+        run_analysis: True
+        run_post_process: True
+        run_regression: True
+```
+If you would like to skip choosing inputs, for example because you added sample points to `input_vectors.csv` by hand, you can change the corresponding line to False like so:
+```checkpoint_controller:
+    DCTest:
+        choose_inputs: False
+        run_sim: True
+        run_analysis: True
+        run_post_process: True
+        run_regression: True
+```
+
+***
+
+### pin
+Here, the user enters information about each input and output to the circuit. This is generally the longest section of the config file. The best way to understand the format is to look at examples or use the interactive config generator. Here are the meanings of the different keywords:
+
+**name**: 
+
+This must correspond exactly with the name in the circuit to be modeled. Buses can be represented with angle or square brackets, with the range inclusive, for example `my_bus[2:0]` (3 bits), `adj<7:0>` (8 bits), or `ctrl<0:3>` (4 bits). 
+
+**direction**: 
+
+states whether this is an `input` or `output`. inout is not supported because the models are always feed-forward; in some cases you can model feedback with an extra port such as an input port for "resistive load". 
+
+**value** and **nominal**: 
+
+These specify the acceptable input values for this pin. There are 4 possibilities for specifying input ranges:
+
+1. A single, fixed value
+`value: 900e-3`
+The tool will always hold this input to this value, and will not characterize the tool with respect to this input. A common usage is to specify vdd if the user is not interested in characterizing with vdd variation.
+
+2. A range of input values
+`value: (0.4, 0.8)`
+The tool will sweep the input over this range. This is the most common option, used for an amplifier's input range, a bias adjustment's input range, etc. When used for a digital bus, the endpoints are inclusive.
+
+3. A range and a nominal value
+`value: (0, 255)`
+`nominal: 128`
+The range behaves like in option 2, and nominal is the expected or intended value - for now this has no effect on the way the tool models, but is used for plotting effects of some inputs while other inputs are being held constant. If no nominal is specified, the tool will just assume it's the center of the input range.
+
+4. Omitting this line (in the interactive config, leaving all 3 boxes blank)
+` `
+This option is only valid if the range is effectively given later in the `proxy_signals` section. Common usage is to omit the ranges for the positive/negative components to a differential input, because the actual ranges are defined by differential/common mode ranges in the proxy_signal section. 
+
+**required/optional**
+This does not 
+
+***
+
+### proxy_signals
+TODO
+
+***
+
+### template_pins
+Each template will have a few required pins. This section tells the tool which user circuit pins correspond to those required pins. 
+
+***
+
+### extras
+This section collects information specific to the template. For example, the amplifier Template asks for `approx_settling_time`. The Sampler template has an option to specify clock timing information in this section.
+
+***
+
+### test_config_file
+A pointer to another file which has information about interacting with the simulator. Typically you can use one simulator information file for all your circuits.
+
+***
+
+### mgenero
+A pointer to a another file that has the information needed to run mGenero to produce a verilog model of the tool. Theoretically this mgenero_config file should not depend on the user circuit, but it's still a work in progress right now.
