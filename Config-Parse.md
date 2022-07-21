@@ -103,7 +103,56 @@ Output: `bit` or `real`. The same options as required inputs.
 `binary_exact`: binary-weighted. Rather than assigning a weight for each bit, it assumes that the binary weighting is perfect and assigns a single weight for the slope. `param = A*(1*bit[0] + 2*bit[1] + 4*bit[2]) + B`. This is not recommended because it can hide bugs that would be exposed with 'binary', but this option might be necessary in cases where there is very little data, e.g. creating a model from the spec.
 
 # proxy_signals
-TODO
+This section is the place to define signals that are conceptually important but don't correspond to physical pins (inputs/outputs) on the circuit. The most common use is to define differential/common mode signals. There are several `style`s of proxy signals:
+
+### Linear combination
+Define a signal that is a linear combination of other signals. This is how a differential / common mode signal is built.
+
+`value`: exactly the same as the value keyword in the "pins" section.
+
+`components`: signals which we are building a linear combination of.
+
+`coefficients`: weights for each of the components. 
+
+Examples:
+```
+indiff:
+    style: linear_combination_in
+    value: (-0.15, 0.15)
+    components: [inp, inn]
+    coefficients: [1, -1]
+```
+```
+outcm:
+    style: linear_combination_out
+    components: [outp, outn]
+    coefficients: [0.5, 0.5]
+```
+
+### Pulse Width - work in progress
+The aim is to have an output signal which is the time between the last rising edge and falling edge. I believe this currently works for characterizing the circuit, but the tool cannot create verilog models with this functionality.
+
+Example:
+```
+out_0_proxy:
+    style: pulse_width
+    reference: out<0>
+```
+
+### Vector
+Pack multiple values into a single vector. Right now this has a very specific purpose, which is to "vector" the required inputs and outputs to a template. TODO write up a longer wiki page on what exactly that means. The most common use is to turn a template input/output differential.
+
+`components`: The individual signals to pack into the vector.
+
+Example:
+```
+input_test:
+    style: vector
+    components: [indiff, incm]
+```
+
+
+
 
 # template_pins
 Each template will have a few required pins. This section tells the tool which user circuit pins correspond to those required pins. 
