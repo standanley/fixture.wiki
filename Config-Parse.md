@@ -1,25 +1,17 @@
 In this file, users give information about their circuit to help the tool create a testbench. 
 
 
-***
-
-### name
+# name
 The name of the user's circuit instance. Must match the spice/verilog module name.
 
 
-***
-
-### filepath
+# filepath
 Location of the netlist/verilog file. Can be absolute or relative to the config file.
 
-***
-
-### template
+# template
 Which template to use. The list of available templates can be found [here](https://github.com/standanley/fixture/blob/qualcomm_changes/fixture/templates/__init__.py)
 
-***
-
-### checkpoint_controller
+# checkpoint_controller
 Information on which tests to run and which portions of each test to run. If this section is left out of the config, the default will be used. 
 The default for the amplifier template runs the DCTest and DynamicTFTest, with all portions of the tests enabled:
 ```checkpoint_controller:
@@ -55,21 +47,16 @@ If you would like to skip choosing inputs, for example because you added sample 
         run_regression: True
 ```
 
-***
-
-### pin
+# pin
 Here, the user enters information about each input and output to the circuit. This is generally the longest section of the config file. The best way to understand the format is to look at examples or use the interactive config generator. Here are the meanings of the different keywords:
 
-**name**: 
-
+### name
 This must correspond exactly with the name in the circuit to be modeled. Buses can be represented with angle or square brackets, with the range inclusive, for example `my_bus[2:0]` (3 bits), `adj<7:0>` (8 bits), or `ctrl<0:3>` (4 bits). 
 
-**direction**: 
-
+### direction
 states whether this is an `input` or `output`. inout is not supported because the models are always feed-forward; in some cases you can model feedback with an extra port such as an input port for "resistive load". 
 
-**value** and **nominal**: 
-
+### value & nominal
 These specify the acceptable input values for this pin. There are 4 possibilities for specifying input ranges:
 
 1. A single, fixed value
@@ -89,30 +76,30 @@ The range behaves like in option 2, and nominal is the expected or intended valu
 ` `
 This option is only valid if the range is effectively given later in the `proxy_signals` section. Common usage is to omit the ranges for the positive/negative components to a differential input, because the actual ranges are defined by differential/common mode ranges in the proxy_signal section. 
 
-**required/optional**
-This does not 
+### required/optional
+This option currently appears only in the interactive config, to narrow down the datatype choices. In the actual config file, it is inferred from the datatype. A required pin is anything that corresponds to one of the explicitly required inputs or outputs for a particular template.
 
-***
+Required examples: Amplifier input, Amplifier output, PhaseBlender phaseA, PhaseBlender phaseB, Sampler input, Sampler clock
 
-### proxy_signals
+Optional examples: vdd input, current bias input, digital adjustment bus input, internal bias check output 
+
+### datatype
+Required input: `bit` or `real`. Simple corresponds to digital and analog inputs. The high/low values for digital inputs/outputs are specified in the test_config file.
+
+Optional input: `analog`, `quantized_analog`, or `true_digital`. TODO link to another wiki page with more info about this. Optional inputs with continuously-ranged values are analog. Optional inputs 
+
+
+# proxy_signals
 TODO
 
-***
-
-### template_pins
+# template_pins
 Each template will have a few required pins. This section tells the tool which user circuit pins correspond to those required pins. 
 
-***
-
-### extras
+# extras
 This section collects information specific to the template. For example, the amplifier Template asks for `approx_settling_time`. The Sampler template has an option to specify clock timing information in this section.
 
-***
-
-### test_config_file
+# test_config_file
 A pointer to another file which has information about interacting with the simulator. Typically you can use one simulator information file for all your circuits.
 
-***
-
-### mgenero
+# mgenero
 A pointer to a another file that has the information needed to run mGenero to produce a verilog model of the tool. Theoretically this mgenero_config file should not depend on the user circuit, but it's still a work in progress right now.
