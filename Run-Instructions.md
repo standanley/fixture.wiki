@@ -13,4 +13,31 @@ You must create a configuration file that is specific to the circuit you want to
 
 # Other peripheral files
 
+- Netlist/description for circuit (spice or verilog), which you probably exported from Virtouso 
+- Simulator setup file
+  - Has information about running the simulator
+  - Typically one of these files can be used across all circuits
+  - Examples for [spectre](https://github.com/standanley/fixture/blob/master/tests/configs/spectre.yaml), [ngspice](https://github.com/standanley/fixture/blob/master/tests/configs/ngspice.yaml), [iverilog](https://github.com/standanley/fixture/blob/master/tests/configs/iverilog.yaml), [ncsim with mLingua includes](https://github.com/standanley/fixture/blob/master/tests/configs/mlingua.yaml)
+  - The available commands mostly correspond to the fault.Target options, documented [here for spice](https://github.com/leonardt/fault/blob/master/fault/spice_target.py#L78-L153) and [here for Verilog](https://github.com/leonardt/fault/blob/master/fault/system_verilog_target.py#L56-L171)
+- mGenero config file 
+  - This tells the tool how to create all the necessary files to run mGenero, which will insert the measured parameters into the functional model template 
+  - This file also sets the mGenero directory, which is where the model will be built 
+  - Theoretically this file should not depend on the specific circuit and can be taken directly from the template library, but right now you may have to make some manual tweaks
+  - Example [here](https://github.com/standanley/fixture/blob/master/tests/configs/differential_amp_param_mgenero.yaml), but it's a bit outdated - I don't have one right now that can be shared publicly
+- Templatized Verilog model 
+  - Hand-written Verilog model with annotations to insert extracted data
+  - Should be part of the template library. Right now I don't have them organized anywhere; I've been pulling from the original mGenero templates [here](https://github.com/StanfordVLSI/DaVE/tree/master/mGenero/samples/template) but I sometimes need to make modifications
+
 # Running
+You can run the tool from any directory, and it will create its build folder (called `checkpoint_folder/`) in that directory. It will also create a directory called `plots/` in that directory for plots about circuit behavior.
+
+Finally, you can run the tool:
+
+`python -m fixture.run path/to/config.yaml`
+
+
+The last thing the program outputs is the set of parameters it extracted. If mgenero is also set up, then those parameters are also written to an output file params.yaml in the mgenero output folder. The Verilog model can be created my navigating to that mgenero output folder and running
+
+`python generate.py`
+
+The default name for the resulting verilog model is `final.sv`.
