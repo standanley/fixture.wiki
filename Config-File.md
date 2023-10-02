@@ -4,6 +4,7 @@ The `tests/configs/` folder has some examples, but be warned that some of them h
 - Amplifier: [tia6.yaml](https://github.com/standanley/fixture/blob/master/tests/configs/tia6_amp.yaml)
 - Sample and Hold: [sampler4.yaml](https://github.com/standanley/fixture/blob/master/tests/configs/sampler4.yaml)
 - Phase Blender: [pb.yaml](https://github.com/standanley/fixture/blob/master/tests/configs/pb.yaml)
+- Clocked Comparator: [LDO_clocked_comparator.yaml](https://github.com/standanley/fixture/blob/master/tests/configs/LDO_clocked_comparator.yaml)
 
 # name
 The name of the user's circuit instance. Must match the spice/verilog module name.
