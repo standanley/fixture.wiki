@@ -1,4 +1,4 @@
-The functionality of Fixture is broken into steps called checkpoints. For most checkpoints, the outputs are saved in `checkpoint_folder` so that they the tool can pick up where it left off if there is an issue, and so that individual steps can be debugged more easily.
+The functionality of Fixture is broken into steps called checkpoints. For most checkpoints, the outputs are saved in `checkpoint_folder` so that they the tool can pick up where it left off if there is an issue, and so that individual steps can be debugged more easily. Not every step here corresponds exactly to one in the `checkpoint_folder`, but reading this should give you a better idea of how the tool operates.
 
 ### Config Parse
 [config_parse.py](https://github.com/standanley/fixture/blob/master/fixture/config_parse.py)
@@ -50,8 +50,9 @@ Code to analyze one datapoint is in `Test.analysis`, and those results are colle
 - Right now, it basically plots every A vs. B it can within these types (and every C vs. A and B using a contour plot) and it's up to the user to look at the useful ones
 - Results go in `plots/`
 
-### mGenero
+### TODO mGenero
 [mgenero_interface.py](https://github.com/standanley/fixture/blob/master/fixture/mgenero_interface.py)
+This no longer functions now that Fixture is able to produce nonlinear models.
 - mGenero is the library for inserting derived parameters into a Verilog model. This step is when we create the collateral needed for mGenero to run
 - Configuration info for this step is put into a file typically named like `mycircuit_mgenero.yaml`
 - Output folder for this step is typically used as the mGenero working directory, and it's specified in the configuration yaml file
