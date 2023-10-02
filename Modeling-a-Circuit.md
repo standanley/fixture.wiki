@@ -2,6 +2,9 @@ This wiki is a quick guide to getting started with Fixture, but if you have furt
 
 In order to run Fixture for circuit analysis you will need a spice circuit to simulate, a simulator configuration file, and a circuit configuration file. Then, you can run the tool with python.
 
+# Installation
+See the main readme, [here](https://github.com/standanley/fixture/blob/master/README.md#installation).
+
 # spice Circuit to Simulate
 
 ![Image showing original and modified versions of a spice circuit](https://github.com/standanley/fixture/blob/master/wiki_images/spice-model-wrapping.png)
