@@ -1,5 +1,9 @@
 In this file, users give information about their circuit to help the tool create a testbench. It's typically named something like `my_amplifier_config.yaml`. The path to this file will be given to the tool when it runs.
 
+The `tests/configs/` folder has some examples, but be warned that some of them have not been updated to the new style. Good examples to look at are:
+- Amplifier: [tia6.yaml](https://github.com/standanley/fixture/blob/master/tests/configs/tia6_amp.yaml)
+- Sample and Hold: [sampler4.yaml](https://github.com/standanley/fixture/blob/master/tests/configs/sampler4.yaml)
+- Phase Blender: [pb.yaml](https://github.com/standanley/fixture/blob/master/tests/configs/pb.yaml)
 
 # name
 The name of the user's circuit instance. Must match the spice/verilog module name.
@@ -182,6 +186,10 @@ Resulting model: `gain = A + B*vdd + C*bus[0] + D*bus[1] + E*bus[2] + F*ibias`
 # extras
 This section collects information specific to the template. For example, the amplifier Template asks for `approx_settling_time`. The Sampler template has an option to specify clock timing information in this section. If you are missing information, but run Fixture anyway, it will tell you the missing parameters with short descriptions for each one.
 
+
+# parameter_hints
+
+When the model used by Fixture is nonlinear, it sometimes has trouble fitting the coefficients. If that happens, you can help the nonlinear optimizer by suggesting values for the coefficients here. 
 
 
 # test_config_file
