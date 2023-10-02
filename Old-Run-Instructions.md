@@ -1,3 +1,5 @@
+This is the old version of this page, but I'm a bit paranoid about deleting it because it's a good record of the old mGenero stuff. You probably want the new page here: [Modeling a Circuit](https://github.com/standanley/fixture/wiki/Modeling-a-Circuit#running-fixture).
+
 # Install
 See instructions on the readme [here](https://github.com/standanley/fixture#installation)
 
